@@ -14,7 +14,7 @@
 <h1>شارك في حملة <em>ZYNMART</em></h1>
 <p>قيّم المتجر بخمس نجوم، ثم أرسل اسمك ومحفظتك بعد اجتياز التحقق التقني الأولي إلى مجموعة Telegram. المكافأة 0.5 Pi وتُصرف يدوياً بعد المراجعة.</p>
 <div class="reward"><strong>0.5 π</strong><span>مكافأة يدوية للمشاركات المستوفية للشروط</span></div>
-<div class="stats"><div><b>1000</b><span>الحد المستهدف</span></div><div><b>تحقق آلي</b><span>توقيع داخلي</span></div><div><b>0.5 π</b><span>المكافأة</span></div></div>
+<div class="stats"><div><b id="remaining-count">…</b><span>مشارك متبقٍ</span></div><div><b>تحقق آلي</b><span>توقيع داخلي</span></div><div><b>0.5 π</b><span>المكافأة</span></div></div>
 </section>
 <section class="panel" id="register-panel">
 <div class="section-head"><div><small>01 / PARTICIPANT</small><h2>تسجيل المشاركة</h2></div><span class="secure">لا حاجة لحساب</span></div>
@@ -23,7 +23,7 @@
 <label>الاسم الكامل<input name="name" autocomplete="name" maxlength="80" required placeholder="اكتب اسمك الكامل"></label>
 <label>عنوان محفظة Pi العامة<input name="wallet" dir="ltr" autocomplete="off" maxlength="56" required placeholder="G…"></label>
 <p id="duplicate-state" class="hint" role="status" aria-live="polite" hidden></p>
-<p class="hint">يُمنع تكرار المشاركة محلياً على هذا المتصفح فقط؛ يمكن تجاوز ذلك باستخدام جهاز آخر أو مسح بيانات الموقع.</p>
+<p class="hint">يُمنع تكرار المشاركة مركزياً باستخدام المحفظة، إضافة إلى فحص محلي على هذا المتصفح.</p>
 <p class="hint">استخدم عنوان المحفظة العامة فقط. لا تدخل كلمة المرور أو عبارة الاسترداد أو المفتاح السري.</p>
 <div class="store-step">
 <p><b>الخطوة التالية: قيّم المتجر بخمس نجوم</b></p>
@@ -45,7 +45,6 @@
 <button class="quiet" id="finish" type="button">إنهاء ومسح بيانات هذه الجلسة</button>
 </div>
 </section>
-
 <section class="footnote"><b>تنبيه حول التحقق</b><p>لا يستطيع الموقع التأكد آلياً من نشر تقييم خمس نجوم على المتجر. الرمز الداخلي يثبت صدوره وسلامة بياناته، أما صورة الشاشة فهي إثبات يقدمه المشارك وتُراجع يدوياً. لا تُحفظ الصورة كملف.</p></section>
 </main>
 <footer>© ZYNMART · حملة المشاركة المجتمعية</footer>
