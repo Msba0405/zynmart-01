@@ -2,54 +2,40 @@
 
 This repository is scoped only to the ZYNMART campaign project.
 
-## Included
-- Arabic, mobile-first public registration page.
-- Cloudflare Pages Functions API.
-- D1-backed participant records and unique Pi wallet constraint.
-- Database-enforced hard limit of 1,000 registrations.
-- Unique registration receipt code.
-- Password-protected admin session (12 hours, HttpOnly/Secure/SameSite cookie).
-- Manual review workflow and manual reward tracking (0.5 Pi; no automatic Pi transfer).
-- CSV export from the admin panel.
+## Campaign flow
+- Mobile-first Arabic campaign page.
+- Participant enters only their full name and public Pi wallet address.
+- Cloudflare Pages Function issues a signed, tamper-evident participation code.
+- Participant copies the code and posts it to the official Telegram campaign group.
+- Organizers verify the code signature and expiry, then manually check duplicate wallets and campaign eligibility.
+- Approved reward: 0.5 Pi, paid manually outside the website.
 
 ## Cloudflare Pages deployment
-Connect this repository to the existing Pages project **zynmart-01**. Use:
+Use the existing Pages project **zynmart-01**:
 - Production branch: `main`
-- Build command: leave blank (no build step required)
+- Build command: blank
 - Build output directory: `public`
 - Root directory: `/`
 
-The project is static-first. The page can be served before database setup, but registration and administration remain unavailable until D1 and the secret are configured.
+## Required secret (no database required)
+In **zynmart-01 → Settings → Environment variables → Production**, add a secret:
+- Variable name: `CAMPAIGN_SIGNING_SECRET`
+- Value: a randomly generated secret of at least 32 characters (prefer 64 random bytes encoded as hex).
+- Mark it as a secret, not a public variable.
+Then trigger a new production deployment.
 
-## Required D1 binding
-1. Create a Cloudflare D1 database for this campaign only (suggested name: `zynmart-campaign-db`).
-2. In the **zynmart-01** Pages project, add a D1 database binding:
-   - Variable name: `DB`
-   - Database: the new campaign database.
-3. Apply `migrations/0001_init.sql` to that D1 database (Cloudflare D1 Console, or Wrangler):
-   ```sh
-   npx wrangler d1 execute zynmart-campaign-db --remote --file=migrations/0001_init.sql
-   ```
-   If you choose another database name, replace it in the command.
-4. Set a Pages production secret named `ADMIN_PASSWORD` to a strong, unique password. Do not put it in this repository or send it in chat.
-5. Redeploy the Pages project after adding the binding and secret.
+Do not commit the secret to this repository or put it in browser JavaScript. The same secret must be present for both code creation and verification. If it is rotated, previously issued codes will no longer verify.
 
-## Admin
-Open `https://zynmart-01.pages.dev/#admin`. Sign in with the value stored in the Pages secret `ADMIN_PASSWORD`.
+## Verification
+- Public page: `/`
+- Create signed code: `POST /api/register` with JSON `{"name":"...","wallet":"G..."}`
+- Verify code: `POST /api/verify` with JSON `{"code":"..."}`
+- Status: `GET /api/stats`
 
-## Important behavior
-- Pi wallet address is validated as a public Stellar/Pi address (G + 55 Base32 characters); private keys and passphrases are never requested.
-- A wallet can register once.
-- The database trigger prevents more than 1,000 total registrations, including concurrent requests.
-- New registrations are pending. Admin approval is manual.
-- The 0.5 Pi reward is not sent by the app. Any payout is performed manually outside the app and should only be marked paid after it has actually been sent.
-- Proof is stored as text and an optional external URL. This version does not upload files to R2.
-- Do not advertise registration as active until D1 binding, migration, and the admin secret are configured and tested.
+Codes contain the participant's name, public wallet, issue time, 30-day expiry, and unique nonce. The HMAC signature prevents editing the embedded data without detection. The signature does not provide duplicate prevention: organizers must keep their own Telegram/spreadsheet record and manually check each wallet before approving a reward.
 
-## API routes
-- `GET /api/stats`
-- `POST /api/register`
-- `POST /api/admin/login`
-- `GET /api/admin/participants`
-- `POST /api/admin/update`
-- `POST /api/admin/logout`
+## Important limitations
+- No D1 database, account system, automatic participant counter, or automatic Pi payout is used.
+- A valid signature proves the code was issued by this campaign server and has not been altered; it does not prove the person completed an external task or deserves a reward.
+- Do not request private keys, passphrases, or recovery phrases.
+- Keep participant codes in the designated private/moderated Telegram group because each code includes the participant's name and public wallet address.
