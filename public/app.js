@@ -27,6 +27,7 @@ walletInput.addEventListener('input',updateDuplicateState);
 walletInput.addEventListener('change',updateDuplicateState);
 $('#store-link').addEventListener('click',()=>{try{sessionStorage.setItem('zynmart_store_opened','1')}catch{}});
 updateCounter();
+setInterval(updateCounter,15000);
 $('#registration').addEventListener('submit',async e=>{
  e.preventDefault();const form=e.currentTarget,button=$('#submit'),proof=$('#proof').files[0];
  if(updateDuplicateState()){notice('مكرر: هذه المحفظة سبق أن شاركت من هذا المتصفح.',true);return;}
@@ -49,7 +50,7 @@ $('#registration').addEventListener('submit',async e=>{
  }catch(err){notice(err.message,true);button.disabled=false;button.textContent='إتمام المشاركة ←';}
 });
 $('#copy-participation').addEventListener('click',async()=>{
- const message='اجتزت التحقق التقني الأولي في حملة ZYNMART.\\nالاسم: '+$('#receipt-name').textContent.replace(/^الاسم: /,'')+'\\nمحفظة Pi: '+$('#receipt-wallet').textContent.replace(/^محفظة Pi: /,'');
+ const message='اجتزت التحقق التقني الأولي في حملة ZYNMART.\nالاسم: '+$('#receipt-name').textContent.replace(/^الاسم: /,'')+'\nمحفظة Pi: '+$('#receipt-wallet').textContent.replace(/^محفظة Pi: /,'');
  const button=$('#copy-participation');
  try{await navigator.clipboard.writeText(message);button.textContent='تم النسخ — أرسلها إلى مجموعة Telegram';}
  catch{const area=document.createElement('textarea');area.value=message;document.body.append(area);area.focus();area.select();try{document.execCommand('copy');button.textContent='تم النسخ — أرسلها إلى مجموعة Telegram';}catch{button.textContent='تعذر النسخ؛ انسخ الاسم والمحفظة يدوياً';}area.remove();}
