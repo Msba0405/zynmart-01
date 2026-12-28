@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827"><meta name="description" content="حملة ZYNMART — رمز مشاركة موثّق لمكافأة يدوية.">
-<title>ZYNMART | حملة 1000 مشارك</title>
+<meta name="theme-color" content="#101827"><meta name="description" content="حملة ZYNMART — إثبات مشاركة برمز موقّع.">
+<title>ZYNMART | حملة المشاركة</title>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -12,34 +12,43 @@
 <section class="hero">
 <div class="eyebrow">حملة مجتمعية · حتى 1000 مشارك</div>
 <h1>شارك في حملة <em>ZYNMART</em></h1>
-<p>أدخل اسمك وعنوان محفظة Pi العامة لإنشاء رمز مشاركة موثّق. انسخ الرمز وانشره في مجموعة Telegram المخصصة للحملة.</p>
-<div class="reward"><strong>0.5 π</strong><span>مكافأة المشاركة المعتمدة — تصرف يدوياً بعد المراجعة</span></div>
-<div class="stats"><div><b>1000</b><span>الحد المستهدف</span></div><div><b>يدوي</b><span>التحقق من المشاركات</span></div><div><b>0.5 π</b><span>المكافأة المعتمدة</span></div></div>
+<p>قيّم المتجر بخمس نجوم، ثم أرسل رمز المشاركة الموقّع إلى مجموعة Telegram. المكافأة 0.5 Pi وتُصرف يدوياً بعد المراجعة.</p>
+<div class="reward"><strong>0.5 π</strong><span>مكافأة يدوية للمشاركات المستوفية للشروط</span></div>
+<div class="stats"><div><b>1000</b><span>الحد المستهدف</span></div><div><b>تحقق آلي</b><span>توقيع الرمز</span></div><div><b>0.5 π</b><span>المكافأة</span></div></div>
 </section>
 <section class="panel" id="register-panel">
-<div class="section-head"><div><small>01 / PARTICIPANT</small><h2>إنشاء رمز المشاركة</h2></div><span class="secure">لا يلزم حساب</span></div>
+<div class="section-head"><div><small>01 / PARTICIPANT</small><h2>إصدار رمز المشاركة</h2></div><span class="secure">بدون حساب أو قاعدة بيانات</span></div>
 <div id="notice" class="notice" role="status" aria-live="polite"></div>
 <form id="registration">
 <label>الاسم الكامل<input name="name" autocomplete="name" maxlength="80" required placeholder="اكتب اسمك الكامل"></label>
 <label>عنوان محفظة Pi العامة<input name="wallet" dir="ltr" autocomplete="off" maxlength="56" required placeholder="G…"></label>
-<p class="hint">أدخل عنوان المحفظة العامة فقط. لا تدخل كلمة المرور أو عبارة الاسترداد أو أي مفتاح سري.</p>
-<label class="consent"><input type="checkbox" required> أؤكد صحة الاسم والمحفظة وأوافق على نشر رمز المشاركة في مجموعة Telegram الخاصة بالحملة.</label>
-<button class="primary" id="submit" type="submit">إنشاء رمز المشاركة <span>←</span></button>
+<p class="hint">استخدم عنوان المحفظة العامة فقط. لا تدخل كلمة المرور أو عبارة الاسترداد أو المفتاح السري.</p>
+<div class="store-step">
+<p><b>الخطوة التالية: قيّم المتجر بخمس نجوم</b></p>
+<a class="primary store-link" href="https://zynmart3401.pinet.com" target="_blank" rel="noopener">فتح متجر ZYNMART في Pi Browser ↗</a>
+<p class="hint">افتح المتجر في نافذة/تبويب، أكمل التقييم، ثم ارجع إلى هذه الصفحة.</p>
+</div>
+<label>صورة شاشة يظهر فيها تقييم خمس نجوم<input id="proof" name="proof" type="file" accept="image/png,image/jpeg,image/webp" capture="environment" required></label>
+<p class="hint">تُرسل الصورة مؤقتاً للتحقق من وجود ملف إثبات، ويُحسب لها بصمة رقمية فقط. لا نحفظ الصورة على الخادم. لا ترفع بيانات حساسة.</p>
+<label class="consent"><input type="checkbox" required> أؤكد أنني أتممت تقييم المتجر بخمس نجوم، وأن الاسم والمحفظة صحيحان.</label>
+<button class="primary" id="submit" type="submit">إصدار رمز المشاركة الموقّع <span>←</span></button>
 </form>
 <div id="receipt" class="receipt" hidden>
-<strong>تم إنشاء رمز المشاركة</strong>
-<p>انسخ الرمز كاملاً وأرسله في مجموعة Telegram الرسمية. احتفظ بنسخة منه.</p>
-<textarea id="share-code" readonly rows="4" dir="ltr"></textarea>
+<strong>تم إصدار رمز المشاركة</strong>
+<p>انسخ الرمز وعنوان محفظتك وأرسلهما إلى مجموعة Telegram الخاصة بالحملة.</p>
+<label>رمز المصادقة<textarea id="share-code" readonly rows="4" dir="ltr"></textarea></label>
 <button class="primary" id="copy-code" type="button">نسخ الرمز</button>
-<p class="hint">إنشاء الرمز لا يعني قبول المشاركة أو ضمان المكافأة. سيتم التحقق يدوياً قبل اعتماد أي مكافأة.</p>
+<p id="receipt-wallet" class="hint"></p>
+<p class="hint">الرمز يثبت أن الخادم أصدره وأن محتواه لم يتغير. لا يُعدّ فحصاً مستقلاً لصحة التقييم؛ تُراجع الأهلية والمكافأة يدوياً.</p>
+<button class="quiet" id="finish" type="button">إنهاء ومسح بيانات هذه الجلسة</button>
 </div>
 </section>
 <section class="panel" id="verify-panel">
-<div class="section-head"><div><small>02 / VERIFICATION</small><h2>فحص رمز المشاركة</h2></div><span class="secure">تحقق بالتوقيع</span></div>
+<div class="section-head"><div><small>02 / VERIFICATION</small><h2>فحص رمز المشاركة</h2></div><span class="secure">HMAC-SHA256</span></div>
 <form id="verification"><label>الصق رمز المشاركة<input name="code" required dir="ltr" autocomplete="off" placeholder="الصق الرمز هنا"></label><button class="primary" type="submit">التحقق من الرمز</button></form>
 <div id="verify-result" class="notice" role="status" aria-live="polite"></div>
 </section>
-<section class="footnote"><b>كيف تتم المشاركة؟</b><p>أنشئ الرمز، وانسخه إلى مجموعة Telegram الرسمية. يتحقق فريق الحملة من صحة توقيعه ومن عدم تكرار المحفظة، ثم يقرر قبول المشاركة وصرف المكافأة يدوياً. الرمز صالح لمدة 30 يوماً من تاريخ إنشائه.</p></section>
+<section class="footnote"><b>تنبيه حول التحقق</b><p>لا يستطيع الموقع التأكد من نشر تقييم خمس نجوم على المتجر تلقائياً. الرمز موقّع رقمياً ويثبت صدوره وسلامة بياناته، أما صورة الشاشة فهي إثبات يقدمه المشارك وليست تحققاً مستقلاً من منصة المتجر. لا تُحفظ الصورة على الخادم.</p></section>
 </main>
 <footer>© ZYNMART · حملة المشاركة المجتمعية</footer>
 <script src="/app.js" defer></script>
