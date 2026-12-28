@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header class="top"><a class="brand" href="/">ZYNMART<span>CAMPAIGN</span></a><span class="secure">مراجعة يدوية</span></header>
+<header class="top"><a class="brand" href="/">ZYNMART<span>CAMPAIGN</span></a><a class="admin-link" href="#verify-panel">فحص الرمز</a></header>
 <main>
 <section class="hero">
 <div class="eyebrow">حملة مجتمعية · حتى 1000 مشارك</div>
@@ -33,6 +33,11 @@
 <button class="primary" id="copy-code" type="button">نسخ الرمز</button>
 <p class="hint">إنشاء الرمز لا يعني قبول المشاركة أو ضمان المكافأة. سيتم التحقق يدوياً قبل اعتماد أي مكافأة.</p>
 </div>
+</section>
+<section class="panel" id="verify-panel">
+<div class="section-head"><div><small>02 / VERIFICATION</small><h2>فحص رمز المشاركة</h2></div><span class="secure">تحقق بالتوقيع</span></div>
+<form id="verification"><label>الصق رمز المشاركة<input name="code" required dir="ltr" autocomplete="off" placeholder="الصق الرمز هنا"></label><button class="primary" type="submit">التحقق من الرمز</button></form>
+<div id="verify-result" class="notice" role="status" aria-live="polite"></div>
 </section>
 <section class="footnote"><b>كيف تتم المشاركة؟</b><p>أنشئ الرمز، وانسخه إلى مجموعة Telegram الرسمية. يتحقق فريق الحملة من صحة توقيعه ومن عدم تكرار المحفظة، ثم يقرر قبول المشاركة وصرف المكافأة يدوياً. الرمز صالح لمدة 30 يوماً من تاريخ إنشائه.</p></section>
 </main>
