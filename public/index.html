@@ -12,12 +12,12 @@
 <section class="hero">
 <div class="eyebrow">حملة مجتمعية · حتى 1000 مشارك</div>
 <h1>شارك في حملة <em>ZYNMART</em></h1>
-<p>قيّم المتجر بخمس نجوم، ثم أرسل رمز المشاركة الموقّع إلى مجموعة Telegram. المكافأة 0.5 Pi وتُصرف يدوياً بعد المراجعة.</p>
+<p>قيّم المتجر بخمس نجوم، ثم أرسل اسمك ومحفظتك بعد اجتياز التحقق التقني الأولي إلى مجموعة Telegram. المكافأة 0.5 Pi وتُصرف يدوياً بعد المراجعة.</p>
 <div class="reward"><strong>0.5 π</strong><span>مكافأة يدوية للمشاركات المستوفية للشروط</span></div>
-<div class="stats"><div><b>1000</b><span>الحد المستهدف</span></div><div><b>تحقق آلي</b><span>توقيع الرمز</span></div><div><b>0.5 π</b><span>المكافأة</span></div></div>
+<div class="stats"><div><b>1000</b><span>الحد المستهدف</span></div><div><b>تحقق آلي</b><span>توقيع داخلي</span></div><div><b>0.5 π</b><span>المكافأة</span></div></div>
 </section>
 <section class="panel" id="register-panel">
-<div class="section-head"><div><small>01 / PARTICIPANT</small><h2>إصدار رمز المشاركة</h2></div><span class="secure">بدون حساب أو قاعدة بيانات</span></div>
+<div class="section-head"><div><small>01 / PARTICIPANT</small><h2>تسجيل المشاركة</h2></div><span class="secure">لا حاجة لحساب</span></div>
 <div id="notice" class="notice" role="status" aria-live="polite"></div>
 <form id="registration">
 <label>الاسم الكامل<input name="name" autocomplete="name" maxlength="80" required placeholder="اكتب اسمك الكامل"></label>
@@ -26,29 +26,29 @@
 <div class="store-step">
 <p><b>الخطوة التالية: قيّم المتجر بخمس نجوم</b></p>
 <a id="store-link" class="primary store-link" href="https://zynmart3401.pinet.com" target="_blank" rel="noopener">فتح متجر ZYNMART في Pi Browser ↗</a>
-<p class="hint">افتح المتجر في نافذة/تبويب، أكمل التقييم، ثم ارجع إلى هذه الصفحة.</p>
+<p class="hint">افتح المتجر، أكمل التقييم، ثم ارجع إلى هذه الصفحة.</p>
 </div>
 <label>صورة شاشة يظهر فيها تقييم خمس نجوم<input id="proof" name="proof" type="file" accept="image/png,image/jpeg,image/webp" required></label>
-<p class="hint">تُرسل الصورة مؤقتاً للتحقق من وجود ملف إثبات، ويُحسب لها بصمة رقمية فقط. لا نحفظ الصورة على الخادم. لا ترفع بيانات حساسة.</p>
+<p class="hint">تُرسل الصورة مؤقتاً لحساب بصمتها الرقمية ولا تُحفظ كملف. لا يثبت ذلك وحده نشر التقييم فعلياً.</p>
 <label class="consent"><input type="checkbox" name="attested" value="true" required> أؤكد أنني أتممت تقييم المتجر بخمس نجوم، وأن الاسم والمحفظة صحيحان.</label>
-<button class="primary" id="submit" type="submit">إصدار رمز المشاركة الموقّع <span>←</span></button>
+<button class="primary" id="submit" type="submit">إتمام المشاركة <span>←</span></button>
 </form>
 <div id="receipt" class="receipt" hidden>
-<strong>تم إصدار رمز المشاركة</strong>
-<p>انسخ الرمز وعنوان محفظتك وأرسلهما إلى مجموعة Telegram الخاصة بالحملة.</p>
-<label>رمز المصادقة<textarea id="share-code" readonly rows="4" dir="ltr"></textarea></label>
-<button class="primary" id="copy-code" type="button">نسخ الرمز</button>
-<p id="receipt-wallet" class="hint"></p>
-<p class="hint">الرمز يثبت أن الخادم أصدره وأن محتواه لم يتغير. لا يُعدّ فحصاً مستقلاً لصحة التقييم؛ تُراجع الأهلية والمكافأة يدوياً.</p>
+<strong>تم اجتياز التحقق التقني الأولي</strong>
+<p id="share-status"></p>
+<p id="receipt-name"></p>
+<p id="receipt-wallet" dir="ltr"></p>
+<button class="primary" id="copy-participation" type="button">نسخ الاسم والمحفظة ورسالة الإثبات</button>
+<p class="hint">لا يظهر رمز المصادقة للمشارك؛ يُحتفظ به داخلياً للتحقق. صرف المكافأة بعد المراجعة اليدوية فقط.</p>
 <button class="quiet" id="finish" type="button">إنهاء ومسح بيانات هذه الجلسة</button>
 </div>
 </section>
 <section class="panel" id="verify-panel">
-<div class="section-head"><div><small>02 / VERIFICATION</small><h2>فحص رمز المشاركة</h2></div><span class="secure">HMAC-SHA256</span></div>
-<form id="verification"><label>الصق رمز المشاركة<input name="code" required dir="ltr" autocomplete="off" placeholder="الصق الرمز هنا"></label><button class="primary" type="submit">التحقق من الرمز</button></form>
+<div class="section-head"><div><small>02 / INTERNAL VERIFICATION</small><h2>فحص رمز الحملة الداخلي</h2></div><span class="secure">HMAC-SHA256</span></div>
+<form id="verification"><label>رمز المصادقة الداخلي<input name="code" required dir="ltr" autocomplete="off" placeholder="للاستخدام الإداري فقط"></label><button class="primary" type="submit">التحقق من الرمز</button></form>
 <div id="verify-result" class="notice" role="status" aria-live="polite"></div>
 </section>
-<section class="footnote"><b>تنبيه حول التحقق</b><p>لا يستطيع الموقع التأكد من نشر تقييم خمس نجوم على المتجر تلقائياً. الرمز موقّع رقمياً ويثبت صدوره وسلامة بياناته، أما صورة الشاشة فهي إثبات يقدمه المشارك وليست تحققاً مستقلاً من منصة المتجر. لا تُحفظ الصورة على الخادم.</p></section>
+<section class="footnote"><b>تنبيه حول التحقق</b><p>لا يستطيع الموقع التأكد آلياً من نشر تقييم خمس نجوم على المتجر. الرمز الداخلي يثبت صدوره وسلامة بياناته، أما صورة الشاشة فهي إثبات يقدمه المشارك وتُراجع يدوياً. لا تُحفظ الصورة كملف.</p></section>
 </main>
 <footer>© ZYNMART · حملة المشاركة المجتمعية</footer>
 <script src="/app.js" defer></script>
