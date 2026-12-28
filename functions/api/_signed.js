@@ -10,8 +10,9 @@ export async function verifyCode(code,secret){
   const valid=await crypto.subtle.verify("HMAC",await key(secret),fromB64url(signature),enc.encode(body));
   if(!valid)return null;
   const payload=JSON.parse(new TextDecoder().decode(fromB64url(body)));
-  if(payload.v!==1||typeof payload.name!=="string"||typeof payload.wallet!=="string"||!/^G[A-Z2-7]{55}$/.test(payload.wallet))return null;
+  if(![1,2].includes(payload.v)||typeof payload.name!=="string"||typeof payload.wallet!=="string"||!/^G[A-Z2-7]{55}$/.test(payload.wallet))return null;
   if(!payload.expires_at||Date.parse(payload.expires_at)<=Date.now())return null;
+  if(payload.v===2&&(!/^[a-f0-9]{64}$/.test(payload.evidence_sha256||"")||payload.claim!=="user_attested_five_star_review"))return null;
   return payload;
  }catch{return null}
 }
