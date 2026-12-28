@@ -26,10 +26,3 @@ $('#copy-participation').addEventListener('click',async()=>{
  catch{const area=document.createElement('textarea');area.value=message;document.body.append(area);area.focus();area.select();try{document.execCommand('copy');button.textContent='تم النسخ — أرسلها إلى مجموعة Telegram';}catch{button.textContent='تعذر النسخ؛ انسخ الاسم والمحفظة يدوياً';}area.remove();}
 });
 $('#finish').addEventListener('click',()=>{$('#receipt-name').textContent='';$('#receipt-wallet').textContent='';$('#share-status').textContent='';try{sessionStorage.removeItem('zynmart_store_opened')}catch{}$('#receipt').hidden=true;$('#registration').reset();$('#registration').hidden=false;$('#notice').textContent='تم مسح بيانات المشاركة من هذه الصفحة.';$('#notice').className='notice show';$('#submit').disabled=false;$('#submit').textContent='إتمام المشاركة ←';window.scrollTo({top:0,behavior:'smooth'});});
-$('#verification').addEventListener('submit',async e=>{
- e.preventDefault();const result=$('#verify-result');result.className='notice show';result.textContent='جارٍ التحقق…';
- try{const code=new FormData(e.currentTarget).get('code');const r=await fetch('/api/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code})});const d=await r.json();if(!r.ok)throw new Error(d.error||'تعذر التحقق.');
- if(!d.valid){result.className='notice show error';result.textContent=d.error||'الرمز غير صالح.';return}
- result.className='notice show';result.replaceChildren();const title=document.createElement('strong');title.textContent='الرمز صحيح وغير منتهي الصلاحية';const details=document.createElement('p');details.textContent='الاسم: '+d.name+' | المحفظة: '+d.wallet+' | تاريخ الإصدار: '+new Date(d.issued_at).toLocaleString('ar');result.append(title,details);
- }catch(err){result.className='notice show error';result.textContent=err.message}
-});
