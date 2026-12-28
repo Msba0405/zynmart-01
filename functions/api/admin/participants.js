@@ -1,2 +1,0 @@
-import {json,requireAdmin} from "../_utils.js";
-export async function onRequestGet({request,env}){const auth=await requireAdmin(request,env);if(auth.error)return auth.error;const result=await env.DB.prepare("SELECT id,code,name,wallet,proof,proof_url,status,reward_status,created_at,reviewed_at,paid_at FROM participants ORDER BY id DESC LIMIT 1000").all();const total=await env.DB.prepare("SELECT COUNT(*) AS total FROM participants").first();return json({total:Number(total?.total||0),participants:result.results||[]})}
