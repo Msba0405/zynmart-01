@@ -1,0 +1,2 @@
+import {json,fail,sameOrigin,cookie,sha256,cookieHeader} from "../_utils.js";
+export async function onRequestPost({request,env}){if(!sameOrigin(request))return fail("طلب غير صالح.",403);const token=cookie(request,"zyn_admin");if(token&&env.DB){await env.DB.prepare("DELETE FROM admin_sessions WHERE token_hash=?").bind(await sha256(token)).run()}return json({ok:true},{headers:{"Set-Cookie":cookieHeader("",0)}})}
