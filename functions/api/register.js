@@ -27,7 +27,7 @@ export async function onRequestPost({request,env}){
   const code=await signPayload(payload,env.CAMPAIGN_SIGNING_SECRET);
   const record={name,wallet,code,issued_at:issuedAt,expires_at:payload.expires_at,evidence_sha256:evidenceHash,status:"pending_manual_review"};
   // KV stores one registration per wallet; the token is never returned to the participant.
-  await env.CAMPAIGN_REGISTRY_KV.put(key,JSON.stringify(record),{expirationTtl:60*24*60*60});
+  await env.CAMPAIGN_REGISTRY_KV.put(key,JSON.stringify(record));
   return json({ok:true,verified:true,name,wallet,issued_at:issuedAt},201);
  }catch{return fail("تعذر تسجيل المشاركة حالياً. حاول مرة أخرى لاحقاً.",503)}
 }
