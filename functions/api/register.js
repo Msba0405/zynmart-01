@@ -1,14 +1,22 @@
-import {json,fail,body,sameOrigin} from "./_utils.js";
+import {json,fail,sameOrigin} from "./_utils.js";
 import {signPayload} from "./_signed.js";
 export async function onRequestPost({request,env}){
  if(!sameOrigin(request))return fail("طلب غير صالح.",403);
- const d=await body(request);if(!d)return fail("بيانات غير صالحة.");
- const name=String(d.name||"").trim().normalize("NFC");
- const wallet=String(d.wallet||"").trim().toUpperCase();
+ let form;try{form=await request.formData()}catch{return fail("بيانات المشاركة غير صالحة.")};
+ const name=String(form.get("name")||"").trim().normalize("NFC");
+ const wallet=String(form.get("wallet")||"").trim().toUpperCase();
+ const proof=form.get("proof");
+ const attested=String(form.get("attested")||"") === "true";
  if(name.length<2||name.length>80)return fail("الاسم يجب أن يكون بين حرفين و80 حرفاً.");
  if(!/^G[A-Z2-7]{55}$/.test(wallet))return fail("عنوان محفظة Pi غير صحيح. أدخل العنوان العام الكامل الذي يبدأ بحرف G.");
- if(!env.CAMPAIGN_SIGNING_SECRET||String(env.CAMPAIGN_SIGNING_SECRET).length<32)return fail("خدمة إنشاء الرموز غير مهيأة بعد. يرجى المحاولة لاحقاً.",503);
- const payload={v:1,name,wallet,issued_at:new Date().toISOString(),expires_at:new Date(Date.now()+30*24*60*60*1000).toISOString(),nonce:crypto.randomUUID()};
- try{const code=await signPayload(payload,env.CAMPAIGN_SIGNING_SECRET);return json({ok:true,code},201)}
- catch{return fail("تعذر إنشاء رمز المشاركة حالياً.",503)}
+ if(!(proof instanceof File)||proof.size<1||proof.size>5*1024*1024)return fail("أرفق صورة إثبات لا تتجاوز 5 ميغابايت.");
+ if(!["image/jpeg","image/png","image/webp"].includes(proof.type))return fail("صيغة الصورة غير مدعومة. استخدم JPG أو PNG أو WEBP.");
+ if(!attested)return fail("يجب تأكيد إتمام تقييم المتجر بخمس نجوم.");
+ if(!env.CAMPAIGN_SIGNING_SECRET||String(env.CAMPAIGN_SIGNING_SECRET).length<32)return fail("خدمة إصدار الرموز غير مهيأة بعد.",503);
+ // Process evidence in memory only. No image bytes or image URL are stored or returned.
+ const digest=await crypto.subtle.digest("SHA-256",await proof.arrayBuffer());
+ const evidenceHash=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
+ const payload={v:2,name,wallet,issued_at:new Date().toISOString(),expires_at:new Date(Date.now()+30*24*60*60*1000).toISOString(),nonce:crypto.randomUUID(),evidence_sha256:evidenceHash,claim:"user_attested_five_star_review"};
+ try{const code=await signPayload(payload,env.CAMPAIGN_SIGNING_SECRET);return json({ok:true,code,wallet},201)}
+ catch{return fail("تعذر إصدار رمز المشاركة حالياً.",503)}
 }
