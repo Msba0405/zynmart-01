@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><meta name="description" content="حملة ZYNMART — التسجيل للمشاركة في الحملة.">
+<title>ZYNMART | حملة 1000 مشارك</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="/">ZYNMART<span>CAMPAIGN</span></a><a class="admin-link" href="#admin">إدارة الحملة</a></header>
+<main>
+<section class="hero">
+<div class="eyebrow">حملة مجتمعية · التسجيل محدود</div>
+<h1>كن واحداً من <em>1000 مشارك</em></h1>
+<p>سجّل بياناتك وأرسل إثبات المشاركة. تتم مراجعة الطلبات يدوياً، وتُصرف المكافأة بعد اعتماد المشاركة.</p>
+<div class="reward"><strong>0.5 π</strong><span>مكافأة المشاركة المعتمدة — صرف يدوي</span></div>
+<div class="stats"><div><b id="count">—</b><span>تسجيلات مستلمة</span></div><div><b>1000</b><span>الحد الأقصى</span></div><div><b id="remaining">—</b><span>أماكن متبقية</span></div></div>
+</section>
+<section class="panel" id="register-panel">
+<div class="section-head"><div><small>01 / PARTICIPANT</small><h2>نموذج التسجيل</h2></div><span class="secure">تسجيل مركزي</span></div>
+<div id="notice" class="notice" role="status" aria-live="polite"></div>
+<form id="registration">
+<label>الاسم الكامل<input name="name" autocomplete="name" maxlength="80" required placeholder="اكتب اسمك الكامل"></label>
+<label>عنوان محفظة Pi<input name="wallet" dir="ltr" autocomplete="off" maxlength="56" required placeholder="G…"></label>
+<p class="hint">أدخل عنوان المحفظة العامة الذي يبدأ بحرف G، وليس كلمة المرور أو عبارة الاسترداد.</p>
+<label>إثبات المشاركة<textarea name="proof" rows="4" maxlength="1200" required placeholder="اشرح باختصار كيف أكملت المشاركة أو أضف مرجع الإثبات"></textarea></label>
+<label>رابط الإثبات (اختياري)<input name="proof_url" type="url" maxlength="500" dir="ltr" placeholder="https://…"></label>
+<label class="consent"><input type="checkbox" required> أؤكد صحة البيانات وأوافق على مراجعتها لأغراض هذه الحملة.</label>
+<button class="primary" id="submit" type="submit">إرسال التسجيل <span>←</span></button>
+</form>
+<div id="receipt" class="receipt" hidden></div>
+</section>
+<section class="footnote"><b>تنبيه مهم</b><p>التسجيل لا يعني اعتماد المشاركة أو ضمان المكافأة. جميع الإثباتات تخضع لمراجعة بشرية، ولا توجد أي مطالبة بإرسال أموال أو مشاركة مفاتيح المحفظة السرية.</p></section>
+<section class="panel admin-panel" id="admin-panel" hidden>
+<div class="section-head"><div><small>02 / CONTROL</small><h2>إدارة الحملة</h2></div><button class="quiet" id="logout" hidden>تسجيل الخروج</button></div>
+<form id="login-form"><label>كلمة مرور الإدارة<input name="password" type="password" autocomplete="current-password" required></label><button class="primary">دخول الإدارة</button></form>
+<div id="admin-area" hidden><div class="admin-toolbar"><strong id="admin-total">—</strong><button class="quiet" id="refresh">تحديث</button><button class="quiet" id="export">تصدير CSV</button></div><div class="table-wrap"><table><thead><tr><th>الرمز</th><th>الاسم</th><th>المحفظة</th><th>الإثبات</th><th>حالة المراجعة</th><th>حالة المكافأة</th><th>إجراء</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<div id="admin-notice" class="notice" role="status"></div>
+</section>
+</main>
+<footer>© ZYNMART · حملة المشاركة المجتمعية</footer>
+<script src="/app.js" defer></script>
+</body></html>
