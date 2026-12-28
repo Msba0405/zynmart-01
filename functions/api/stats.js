@@ -1,2 +1,2 @@
-import {json,fail} from "./_utils.js";
-export async function onRequestGet({env}){if(!env.DB)return fail("الخدمة قيد الإعداد.",503);try{const row=await env.DB.prepare("SELECT COUNT(*) AS total FROM participants").first();const total=Number(row?.total||0);return json({total,remaining:Math.max(0,1000-total),limit:1000})}catch{return fail("تعذر قراءة حالة الحملة.",503)}}
+import {json} from "./_utils.js";
+export async function onRequestGet(){return json({mode:"manual",limit:1000,registration:"signed-code",database_required:false,live_count_available:false})}
