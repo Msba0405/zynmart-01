@@ -1,3 +1,8 @@
 name = "zynmart-01"
 compatibility_date = "2026-12-28"
 pages_build_output_dir = "./public"
+
+[[d1_databases]]
+binding = "CAMPAIGN_DB"
+database_name = "zynmartdb"
+database_id = "af162670-312b-4766-a4bb-1d8406a8fa6a"
