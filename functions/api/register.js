@@ -1,4 +1,14 @@
 import {json,fail,body,sameOrigin} from "./_utils.js";
-function makeCode(){const b=new Uint8Array(6);crypto.getRandomValues(b);return "ZYN-"+Array.from(b,x=>x.toString(16).padStart(2,"0")).join("").toUpperCase()}
-export async function onRequestPost({request,env}){if(!sameOrigin(request))return fail("طلب غير صالح.",403);if(!env.DB)return fail("التسجيل غير متاح حالياً؛ قاعدة البيانات لم تُربط بعد.",503);const d=await body(request);if(!d)return fail("بيانات غير صالحة.");const name=String(d.name||"").trim();const wallet=String(d.wallet||"").trim().toUpperCase();const proof=String(d.proof||"").trim();const proofUrl=String(d.proof_url||"").trim();if(name.length<2||name.length>80)return fail("الاسم يجب أن يكون بين حرفين و80 حرفاً.");if(!/^G[A-Z2-7]{55}$/.test(wallet))return fail("عنوان محفظة Pi غير صحيح. أدخل عنوان Stellar العام الكامل الذي يبدأ بـ G.");if(proof.length<8||proof.length>1200)return fail("أدخل وصفاً واضحاً للإثبات (8 إلى 1200 حرف).");if(proofUrl){try{const u=new URL(proofUrl);if(!["https:","http:"].includes(u.protocol)||proofUrl.length>500)return fail("رابط الإثبات غير صالح.")}catch{return fail("رابط الإثبات غير صالح.")}}
-try{const count=await env.DB.prepare("SELECT COUNT(*) AS total FROM participants").first();if(Number(count?.total||0)>=1000)return fail("اكتمل العدد الأقصى للحملة (1000 مشارك).",409);const code=makeCode();const result=await env.DB.prepare("INSERT INTO participants (code,name,wallet,wallet_normalized,proof,proof_url,status,created_at) VALUES (?,?,?,?,?,?,'pending',?)").bind(code,name,wallet,wallet,proof,proofUrl||null,new Date().toISOString()).run();if(!result.success)throw new Error("insert_failed");return json({ok:true,code},201)}catch(e){const msg=String(e?.message||"");if(/UNIQUE constraint failed: participants.wallet_normalized/i.test(msg))return fail("هذه المحفظة مسجلة مسبقاً ولا يمكن تسجيلها مرة أخرى.",409);if(/campaign_full/i.test(msg))return fail("اكتمل العدد الأقصى للحملة (1000 مشارك).",409);return fail("تعذر حفظ التسجيل. حاول لاحقاً.",503)}}
+import {signPayload} from "./_signed.js";
+export async function onRequestPost({request,env}){
+ if(!sameOrigin(request))return fail("طلب غير صالح.",403);
+ const d=await body(request);if(!d)return fail("بيانات غير صالحة.");
+ const name=String(d.name||"").trim().normalize("NFC");
+ const wallet=String(d.wallet||"").trim().toUpperCase();
+ if(name.length<2||name.length>80)return fail("الاسم يجب أن يكون بين حرفين و80 حرفاً.");
+ if(!/^G[A-Z2-7]{55}$/.test(wallet))return fail("عنوان محفظة Pi غير صحيح. أدخل العنوان العام الكامل الذي يبدأ بحرف G.");
+ if(!env.CAMPAIGN_SIGNING_SECRET||String(env.CAMPAIGN_SIGNING_SECRET).length<32)return fail("خدمة إنشاء الرموز غير مهيأة بعد. يرجى المحاولة لاحقاً.",503);
+ const payload={v:1,name,wallet,issued_at:new Date().toISOString(),expires_at:new Date(Date.now()+30*24*60*60*1000).toISOString(),nonce:crypto.randomUUID()};
+ try{const code=await signPayload(payload,env.CAMPAIGN_SIGNING_SECRET);return json({ok:true,code},201)}
+ catch{return fail("تعذر إنشاء رمز المشاركة حالياً.",503)}
+}
