@@ -9,8 +9,7 @@ export async function onRequestGet({env}) {
       "SELECT remaining FROM campaign_counter WHERE id = 1"
     ).first();
     return json({ok:true,remaining:Number(row?.remaining ?? 1000),target:1000});
-  } catch (error) {
-    console.error("ZYNMART_COUNTER_DB_ERROR", error?.message || String(error));
-    return fail("تعذر قراءة العداد: " + String(error?.message || error).slice(0,180),503);
+  } catch {
+    return fail("تعذر قراءة عداد المشاركين حالياً.",503);
   }
 }
