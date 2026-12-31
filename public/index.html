@@ -46,20 +46,32 @@
     </div>
     <p id="duplicate-state" class="hint duplicate" role="status" aria-live="polite" hidden></p>
     <div class="privacy-note"><span>盾</span><p>أدخل عنوان المحفظة العامة فقط. لا نطلب كلمة المرور أو عبارة الاسترداد أو المفتاح السري.</p></div>
-    <div class="action-block">
-      <div class="action-title"><span class="mini-step">01</span><div><b>افتح متجر ZYNMART</b><small>انتقل إلى المتجر وأكمل التقييم المطلوب.</small></div></div>
-      <a id="store-link" class="store-button" href="https://zynmart3401.pinet.com" target="_blank" rel="noopener"><span>فتح المتجر في Pi Browser</span><b>↗</b></a>
+    <section class="store-profile" aria-label="معلومات متجر ZYNMART الرسمي">
+      <div class="store-profile-top">
+        <div><span class="store-kicker">PI ECOSYSTEM · MAINNET</span><strong>ZYNMART</strong><small>Commerce · Version 1.0.0</small></div>
+        <a class="ecosystem-link" href="https://ecosystem.pinet.com/apps/6a790260f8c943939441de93" target="_blank" rel="noopener">صفحة الإدراج الرسمية ↗</a>
+      </div>
+      <p>متجر ZYNMART المسجل في منظومة Pi. افتح المتجر، تصفح الصفحات والمنتجات، ثم أرسل تقييمك عبر صفحة التطبيق إذا كانت خاصية التقييم متاحة لك.</p>
+      <div class="store-actions">
+        <a id="store-link" class="store-button" href="https://zynmart.pages.dev/" target="_blank" rel="noopener"><span>فتح متجر ZYNMART · Mainnet</span><b>↗</b></a>
+        <a class="ecosystem-secondary" href="https://ecosystem.pinet.com/apps/6a790260f8c943939441de93" target="_blank" rel="noopener">عرض التطبيق في Pi Ecosystem</a>
+      </div>
+      <div class="store-facts"><span>الشبكة: Mainnet</span><span>التصنيف: Commerce</span><span>الإصدار المدرج: 1.0.0</span></div>
+    </section>
+    <div class="task-confirmations">
+      <label class="task-check"><input type="checkbox" name="visited_store" value="true" required><span><b>أؤكد زيارة المتجر وتصفحه</b><small>فتحت المتجر وتصفحت صفحاته أو منتجاته بنفسي.</small></span></label>
+      <label class="task-check"><input type="checkbox" name="submitted_rating" value="true" required><span><b>أؤكد إرسال تقييم النجوم</b><small>أرسلت تقييمي عبر Pi Ecosystem إذا كانت خاصية التقييم متاحة لحسابي.</small></span></label>
     </div>
-    <label class="upload-label"><span>02 · إثبات المشاركة</span><input id="proof" name="proof" type="file" accept="image/png,image/jpeg,image/webp" required><small>ارفع لقطة شاشة واضحة. JPG أو PNG أو WEBP، بحد أقصى 5MB.</small></label>
-    <label class="consent"><input type="checkbox" name="attested" value="true" required><span>أؤكد أنني أتممت الخطوة المطلوبة وأن البيانات المقدمة صحيحة.</span></label>
+    <label class="upload-label"><span>03 · صورة إثبات الدعم</span><input id="proof" name="proof" type="file" accept="image/png,image/jpeg,image/webp" required><small>ارفع لقطة شاشة واضحة ذات صلة بالتقييم أو صفحة التطبيق. JPG أو PNG أو WEBP، بحد أقصى 5MB.</small></label>
+    <label class="consent"><input type="checkbox" name="attested" value="true" required><span>أقر بصحة بياناتي والإقرارات أعلاه، وأفهم أن الصورة تُقدَّم للمراجعة ولا تعني تحققاً آلياً من نشر التقييم.</span></label>
     <button class="submit-button" id="submit" type="submit"><span>تأكيد المشاركة</span><b>←</b></button>
     <p class="form-footnote">يُقبل الطلب آلياً عند اجتياز فحوصات النظام وعدم وجود تكرار. المكافأة 0.5 Pi تُحوّل يدوياً.</p>
   </form>
   <div id="receipt" class="receipt" hidden>
     <div class="success-orbit"><span>✓</span></div>
-    <div class="success-kicker">PARTICIPATION ACCEPTED</div>
-    <h2>مبروك! أصبحت جزءاً من الحملة</h2>
-    <p id="share-status">تم قبول مشاركتك آلياً.</p>
+    <div class="success-kicker">PARTICIPATION REGISTERED</div>
+    <h2>تم تسجيل مشاركتك في الحملة</h2>
+    <p id="share-status">تم تسجيل الطلب بعد فحوصات البيانات والملف.</p>
     <div class="ticket">
       <small>رقم مشاركتك الفريد</small>
       <strong id="receipt-code">—</strong>
@@ -73,7 +85,7 @@
   </div>
 </section>
 <section class="trust-row"><div><b>01</b><span>منع تكرار المحفظة</span></div><div><b>02</b><span>رقم مشاركة فريد</span></div><div><b>03</b><span>فحص آلي أولي</span></div></section>
-<section class="disclaimer"><b>نزاهة المشاركة وشروط القبول</b><p>تُسجَّل المشاركة بعد اجتياز الفحوصات الآلية المعتمدة، وتشمل مطابقة تنسيق البيانات، وتفرّد محفظة Pi، وفحص بصمة ملف الإثبات لمنع إعادة استخدام الملف نفسه. يُصدر النظام رقم مشاركة فريداً ويحتفظ بسجلها. يُحظر تقديم بيانات أو إثباتات مضللة أو المشاركة نيابةً عن الغير، ويحق للحملة إلغاء أي مشاركة يثبت إخلالها بالشروط. تُصرف مكافأة 0.5 Pi للمشاركة المقبولة وفق آلية الحملة.</p></section>
+<section class="disclaimer"><b>نزاهة المشاركة وشروط القبول</b><p>يُسجَّل طلب المشاركة بعد اجتياز الفحوصات الآلية للبيانات، وتفرّد محفظة Pi، وبصمة ملف الإثبات لمنع إعادة استخدام الملف الرقمي نفسه. ويصدر النظام رقم مشاركة فريداً. فتح رابط المتجر لا يثبت وحده تصفحه، كما أن النظام لا يستطيع تأكيد نشر تقييم النجوم آلياً من صورة الشاشة؛ لذلك تُعد خطوات الزيارة والتقييم إقرارات من المشارك وصورة الإثبات مادةً للمراجعة. لا يُعد تسجيل الطلب إثباتاً لصرف المكافأة. يُحظر تقديم بيانات أو إثباتات مضللة أو المشاركة نيابةً عن الغير، وتُصرف مكافأة 0.5 Pi يدوياً وفق شروط الحملة.</p></section>
 </main>
 <footer><span class="footer-brand">ZYNMART</span><p>معاً نبدأ عاماً جديداً بإشارات إيجابية ومجتمع أقوى.</p><small>© 2027 ZYNMART COMMUNITY CAMPAIGN</small></footer>
 <script src="/app.js" defer></script>
