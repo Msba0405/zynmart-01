@@ -24,17 +24,16 @@ $('#registration').addEventListener('submit',async e=>{
   if(!response.ok)throw new Error(result.error||'تعذر إتمام المشاركة. حاول لاحقاً.');
   try{const wallets=readRegisteredWallets(),normalized=normalizedWallet(result.wallet);if(!wallets.includes(normalized)){wallets.push(normalized);localStorage.setItem(REGISTRY_KEY,JSON.stringify(wallets));}}catch{}
   $('#receipt-code').textContent=result.participation_code||'—';
-  $('#receipt-assignee').textContent=result.assigned_to==='A'?'A':'F';
   $('#receipt-name').textContent='الاسم: '+result.name;
   $('#receipt-username').textContent='Pi Username: '+result.pi_username;
   $('#receipt-wallet').textContent='محفظة Pi: '+result.wallet;
   $('#share-status').textContent='تم تسجيل الطلب بعد فحوصات البيانات والملف. لا يعني ذلك تحققاً آلياً من التصفح أو نشر التقييم. مكافأة 0.5 Pi تُصرف يدوياً وفق شروط الحملة.';
   const telegramStatus=$('#telegram-status');
   if(result.telegram_status==='sent'){
-   telegramStatus.textContent='تم نشر إشعار المشاركة تلقائياً في مجموعة Telegram.';
+   telegramStatus.textContent='وصل إشعار مشاركتك إلى المجموعة. تفاصيله لا تظهر هنا؛ افتح مجموعة Telegram لتكتشف النتيجة.';
    telegramStatus.dataset.state='sent';
   }else{
-   telegramStatus.textContent='تم تسجيل المشاركة، لكن إشعار المجموعة لم يتأكد إرساله بعد. لا تعتبر الرسالة منشورة.';
+   telegramStatus.textContent='تم تسجيل مشاركتك، لكن لم يتأكد نشر إشعارها في المجموعة بعد. لا تعتبر النتيجة معلنة حتى يظهر الإشعار هناك. حاول زيارة المجموعة لاحقاً.';
    telegramStatus.dataset.state='pending';
   }
   form.hidden=true;$('#receipt').hidden=false;await updateCounter();
