@@ -6,9 +6,10 @@ export async function onRequestGet({env}) {
   try {
     await ensureCampaignSchema(env.CAMPAIGN_DB);
     const row = await env.CAMPAIGN_DB.prepare(
-      "SELECT remaining FROM campaign_counter WHERE id = 1"
+      "SELECT total_count FROM campaign_counter WHERE id = 1"
     ).first();
-    return json({ok:true,remaining:Number(row?.remaining ?? 1000),target:1000});
+    const count = Number(row?.total_count ?? 0);
+    return json({ok:true,count,display:String(count).padStart(4,"0"),open:true});
   } catch {
     return fail("تعذر قراءة عداد المشاركين حالياً.",503);
   }
