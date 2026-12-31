@@ -42,4 +42,18 @@ export async function ensureCampaignSchema(db) {
       created_at TEXT NOT NULL
     )
   `).run();
+  await db.prepare(`
+    CREATE TABLE IF NOT EXISTS campaign_telegram_outbox (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      wallet TEXT NOT NULL UNIQUE,
+      participation_code TEXT NOT NULL UNIQUE,
+      assigned_to TEXT NOT NULL CHECK (assigned_to IN ('A','F')),
+      status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','sent')),
+      attempts INTEGER NOT NULL DEFAULT 0,
+      telegram_message_id INTEGER,
+      last_error TEXT,
+      created_at TEXT NOT NULL,
+      sent_at TEXT
+    )
+  `).run();
 }
