@@ -35,13 +35,13 @@ export async function onRequestPost({request,env}) {
 
   const results=await env.CAMPAIGN_DB.batch([
    env.CAMPAIGN_DB.prepare(
-    "INSERT INTO campaign_participants (wallet,name,pi_username,participation_code,created_at) SELECT ?,?,?,?,? WHERE (SELECT remaining FROM campaign_counter WHERE id=1)>0 AND NOT EXISTS (SELECT 1 FROM campaign_evidence WHERE sha256=?) ON CONFLICT(wallet) DO NOTHING"
+    "INSERT INTO campaign_participants (wallet,name,pi_username,participation_code,created_at,assigned_to) SELECT ?,?,?,?,?,next_assignee FROM campaign_counter WHERE id=1 AND remaining>0 AND NOT EXISTS (SELECT 1 FROM campaign_evidence WHERE sha256=?) ON CONFLICT(wallet) DO NOTHING"
    ).bind(wallet,name,piUsername,participationCode,issuedAt,evidenceHash),
    env.CAMPAIGN_DB.prepare(
     "INSERT INTO campaign_evidence (sha256,wallet,evidence_type,created_at) SELECT ?,?,'rating',? WHERE changes()>0"
    ).bind(evidenceHash,wallet,issuedAt),
    env.CAMPAIGN_DB.prepare(
-    "UPDATE campaign_counter SET remaining=remaining-1,updated_at=? WHERE id=1 AND remaining>0 AND changes()>0"
+    "UPDATE campaign_counter SET remaining=remaining-1,next_assignee=CASE next_assignee WHEN 'A' THEN 'F' ELSE 'A' END,updated_at=? WHERE id=1 AND remaining>0 AND changes()>0"
    ).bind(issuedAt)
   ]);
   const inserted=Number(results?.[0]?.meta?.changes||0);
@@ -52,7 +52,10 @@ export async function onRequestPost({request,env}) {
    if(duplicateProof) return fail("تم استخدام صورة الإثبات نفسها في مشاركة سابقة.",409);
    return fail("اكتمل العدد المستهدف للمشاركين.",409);
   }
-  return json({ok:true,accepted:true,status:"accepted",name,pi_username:piUsername,wallet,participation_code:participationCode,issued_at:issuedAt,reward_pi:0.5},201);
+  const participant=await env.CAMPAIGN_DB.prepare("SELECT assigned_to FROM campaign_participants WHERE wallet=?").bind(wallet).first();
+  const assignedTo=participant?.assigned_to;
+  if(!["A","F"].includes(assignedTo)) return fail("تعذر تثبيت جهة معالجة المشاركة. حاول مجدداً.",503);
+  return json({ok:true,accepted:true,status:"accepted",name,pi_username:piUsername,wallet,participation_code:participationCode,assigned_to:assignedTo,issued_at:issuedAt,reward_pi:0.5},201);
  } catch {
   return fail("تعذر تسجيل المشاركة حالياً. تحقق من ربط قاعدة البيانات ثم حاول مجدداً.",503);
  }
