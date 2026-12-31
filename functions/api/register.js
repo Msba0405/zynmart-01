@@ -49,7 +49,7 @@ export async function onRequestPost({request,env}) {
  if(!env.CAMPAIGN_DB) return fail("قاعدة بيانات الحملة غير مربوطة بعد.",503);
  let form;
  try { form=await request.formData(); } catch { return fail("بيانات المشاركة غير صالحة."); }
- const name=String(form.get("name")||"").normalize("NFC").replace(/[\\u0000-\\u001F\\u007F]/g," ").replace(/\\s+/gu," ").trim();
+ const name=String(form.get("name")||"").normalize("NFC").replace(/[\u0000-\u001F\u007F]/g," ").replace(/\s+/gu," ").trim();
  const piUsername=String(form.get("pi_username")||"").trim().replace(/^@/,"").toLowerCase();
  const wallet=String(form.get("wallet")||"").trim().toUpperCase();
  const proof=form.get("proof");
