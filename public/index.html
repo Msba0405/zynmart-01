@@ -1,52 +1,79 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827"><meta name="description" content="حملة ZYNMART — إثبات مشاركة برمز موقّع.">
-<title>ZYNMART | حملة المشاركة</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d18"><meta name="description" content="ZYNMART — احتفل بالعام الجديد وشارك في حملة المجتمع.">
+<title>ZYNMART | New Year 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header class="top"><a class="brand" href="/">ZYNMART<span>CAMPAIGN</span></a></header>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="top">
+  <a class="brand" href="/" aria-label="ZYNMART home"><span class="brand-mark">Z</span><span>ZYNMART<small>COMMUNITY CAMPAIGN</small></span></a>
+  <div class="top-status"><i></i> حملة المجتمع مفتوحة <b>2027</b></div>
+</header>
 <main>
 <section class="hero">
-<div class="eyebrow">حملة مجتمعية · حتى 1000 مشارك</div>
-<h1>شارك في حملة <em>ZYNMART</em></h1>
-<p>قيّم المتجر بخمس نجوم، ثم أرسل اسمك ومحفظتك بعد اجتياز التحقق التقني الأولي إلى مجموعة Telegram. المكافأة 0.5 Pi وتُصرف يدوياً بعد المراجعة.</p>
-<div class="reward"><strong>0.5 π</strong><span>مكافأة يدوية للمشاركات المستوفية للشروط</span></div>
-<div class="stats"><div><b id="remaining-count">…</b><span>مشارك متبقٍ</span></div><div><b>تحقق آلي</b><span>توقيع داخلي</span></div><div><b>0.5 π</b><span>المكافأة</span></div></div>
+  <div class="season-pill"><span class="sparkle">✦</span> NEW YEAR CELEBRATION <span class="sparkle">✦</span></div>
+  <p class="welcome">عام جديد… فرص جديدة… ومجتمع أقوى</p>
+  <h1>ابدأ 2027<br><em>بخطوة تصنع الفرق</em></h1>
+  <p class="hero-copy">انضم إلى احتفالية ZYNMART، ساهم في دعم المتجر، وأكمل خطوات المشاركة لتحصل على رقم مشاركة فريد.</p>
+  <div class="hero-prize"><div class="coin">π</div><div><strong>0.5 <span>Pi</span></strong><small>مكافأة المشاركة المستوفية للشروط</small></div><div class="prize-glow">✦</div></div>
+  <div class="stats">
+    <div><strong id="remaining-count">…</strong><span>مقعد متبقٍ</span></div>
+    <div><strong>1,000</strong><span>العدد المستهدف</span></div>
+    <div><strong>0.5 π</strong><span>قيمة المكافأة</span></div>
+  </div>
+  <a class="scroll-cta" href="#join">ابدأ المشاركة <span>↓</span></a>
 </section>
-<section class="panel" id="register-panel">
-<div class="section-head"><div><small>01 / PARTICIPANT</small><h2>تسجيل المشاركة</h2></div><span class="secure">لا حاجة لحساب</span></div>
-<div id="notice" class="notice" role="status" aria-live="polite"></div>
-<form id="registration">
-<label>الاسم الكامل<input name="name" autocomplete="name" maxlength="80" required placeholder="اكتب اسمك الكامل"></label>
-<label>عنوان محفظة Pi العامة<input name="wallet" dir="ltr" autocomplete="off" maxlength="56" required placeholder="G…"></label>
-<p id="duplicate-state" class="hint" role="status" aria-live="polite" hidden></p>
-<p class="hint">يُمنع تكرار المشاركة مركزياً باستخدام المحفظة، إضافة إلى فحص محلي على هذا المتصفح.</p>
-<p class="hint">استخدم عنوان المحفظة العامة فقط. لا تدخل كلمة المرور أو عبارة الاسترداد أو المفتاح السري.</p>
-<div class="store-step">
-<p><b>الخطوة التالية: قيّم المتجر بخمس نجوم</b></p>
-<a id="store-link" class="primary store-link" href="https://zynmart3401.pinet.com" target="_blank" rel="noopener">فتح متجر ZYNMART في Pi Browser ↗</a>
-<p class="hint">افتح المتجر، أكمل التقييم، ثم ارجع إلى هذه الصفحة.</p>
-</div>
-<label>صورة شاشة يظهر فيها تقييم خمس نجوم<input id="proof" name="proof" type="file" accept="image/png,image/jpeg,image/webp" required></label>
-<p class="hint">تُرسل الصورة مؤقتاً لحساب بصمتها الرقمية ولا تُحفظ كملف. لا يثبت ذلك وحده نشر التقييم فعلياً.</p>
-<label class="consent"><input type="checkbox" name="attested" value="true" required> أؤكد أنني أتممت تقييم المتجر بخمس نجوم، وأن الاسم والمحفظة صحيحان.</label>
-<button class="primary" id="submit" type="submit">إتمام المشاركة <span>←</span></button>
-</form>
-<div id="receipt" class="receipt" hidden>
-<strong>تم اجتياز التحقق التقني الأولي</strong>
-<p id="share-status"></p>
-<p id="receipt-name"></p>
-<p id="receipt-wallet" dir="ltr"></p>
-<button class="primary" id="copy-participation" type="button">نسخ الاسم والمحفظة ورسالة الإثبات</button>
-<p class="hint">لا يظهر رمز المصادقة للمشارك؛ يُحتفظ به داخلياً للتحقق. صرف المكافأة بعد المراجعة اليدوية فقط.</p>
-<button class="quiet" id="finish" type="button">إنهاء ومسح بيانات هذه الجلسة</button>
-</div>
+<section class="journey" aria-label="مراحل المشاركة">
+  <div class="journey-heading"><span>YOUR JOURNEY</span><h2>ثلاث خطوات. مشاركة واحدة.</h2><p>اتبع المسار بالترتيب حتى تحصل على رقمك الخاص.</p></div>
+  <div class="steps">
+    <article class="step-card"><span class="step-number">01</span><div class="step-icon">▶</div><h3>تعرّف على الحملة</h3><p>شاهد شرح المشاركة وتعرّف على المطلوب قبل البدء.</p><span class="step-tag">LEARN</span></article>
+    <article class="step-card"><span class="step-number">02</span><div class="step-icon">✦</div><h3>ساهم في المتجر</h3><p>افتح متجر ZYNMART وأكمل التقييم، ثم جهّز صورة الإثبات.</p><span class="step-tag">SUPPORT</span></article>
+    <article class="step-card"><span class="step-number">03</span><div class="step-icon">✓</div><h3>ثبّت مشاركتك</h3><p>أدخل بياناتك وأرسل الإثبات لتحصل على رقم مشاركة فريد.</p><span class="step-tag">COMPLETE</span></article>
+  </div>
 </section>
-<section class="footnote"><b>تنبيه حول التحقق</b><p>لا يستطيع الموقع التأكد آلياً من نشر تقييم خمس نجوم على المتجر. الرمز الداخلي يثبت صدوره وسلامة بياناته، أما صورة الشاشة فهي إثبات يقدمه المشارك وتُراجع يدوياً. لا تُحفظ الصورة كملف.</p></section>
+<section class="panel" id="join">
+  <div class="panel-top"><div><span class="overline">02 / JOIN THE CELEBRATION</span><h2>بيانات المشاركة</h2><p>املأ البيانات بدقة. كل محفظة تشارك مرة واحدة.</p></div><div class="lock-mark">⌑</div></div>
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  <form id="registration">
+    <div class="form-grid">
+      <label>الاسم الكامل<input name="name" autocomplete="name" maxlength="80" required placeholder="اسمك كما تريد ظهوره"></label>
+      <label>Pi Username<input name="pi_username" autocomplete="username" maxlength="40" required placeholder="مثال: atefbenammar" dir="ltr"></label>
+      <label class="wide">عنوان محفظة Pi العامة<input name="wallet" dir="ltr" autocomplete="off" maxlength="56" required placeholder="G…"></label>
+    </div>
+    <p id="duplicate-state" class="hint duplicate" role="status" aria-live="polite" hidden></p>
+    <div class="privacy-note"><span>盾</span><p>أدخل عنوان المحفظة العامة فقط. لا نطلب كلمة المرور أو عبارة الاسترداد أو المفتاح السري.</p></div>
+    <div class="action-block">
+      <div class="action-title"><span class="mini-step">01</span><div><b>افتح متجر ZYNMART</b><small>انتقل إلى المتجر وأكمل التقييم المطلوب.</small></div></div>
+      <a id="store-link" class="store-button" href="https://zynmart3401.pinet.com" target="_blank" rel="noopener"><span>فتح المتجر في Pi Browser</span><b>↗</b></a>
+    </div>
+    <label class="upload-label"><span>02 · إثبات المشاركة</span><input id="proof" name="proof" type="file" accept="image/png,image/jpeg,image/webp" required><small>ارفع لقطة شاشة واضحة. JPG أو PNG أو WEBP، بحد أقصى 5MB.</small></label>
+    <label class="consent"><input type="checkbox" name="attested" value="true" required><span>أؤكد أنني أتممت الخطوة المطلوبة وأن البيانات المقدمة صحيحة.</span></label>
+    <button class="submit-button" id="submit" type="submit"><span>تأكيد المشاركة</span><b>←</b></button>
+    <p class="form-footnote">يُقبل الطلب آلياً عند اجتياز فحوصات النظام وعدم وجود تكرار. المكافأة 0.5 Pi تُحوّل يدوياً.</p>
+  </form>
+  <div id="receipt" class="receipt" hidden>
+    <div class="success-orbit"><span>✓</span></div>
+    <div class="success-kicker">PARTICIPATION ACCEPTED</div>
+    <h2>مبروك! أصبحت جزءاً من الحملة</h2>
+    <p id="share-status">تم قبول مشاركتك آلياً.</p>
+    <div class="ticket">
+      <small>رقم مشاركتك الفريد</small>
+      <strong id="receipt-code">—</strong>
+      <button id="copy-code" type="button" class="copy-code">نسخ الرقم</button>
+    </div>
+    <div class="receipt-details"><p id="receipt-name"></p><p id="receipt-username"></p><p id="receipt-wallet" dir="ltr"></p></div>
+    <div class="new-year-wish">✦ كل عام وأنت بخير — نتمنى لك عاماً مليئاً بالنجاح والإنجاز في 2027 ✦</div>
+    <p class="telegram-pending">ستظهر خطوة الانتقال إلى مجموعة Telegram بعد ربط رابط المجموعة الرسمي.</p>
+    <button class="quiet" id="finish" type="button">إنهاء</button>
+  </div>
+</section>
+<section class="trust-row"><div><b>01</b><span>منع تكرار المحفظة</span></div><div><b>02</b><span>رقم مشاركة فريد</span></div><div><b>03</b><span>فحص آلي أولي</span></div></section>
+<section class="disclaimer"><b>شفافية المشاركة</b><p>يفحص النظام البيانات وبصمة ملف الإثبات ويمنع إعادة استخدام الصورة الرقمية نفسها. لا يستطيع الموقع وحده إثبات أن تقييماً خارجياً نُشر فعلاً أو التحقق من محتوى الصورة بشكل قاطع. القبول الآلي يعني اجتياز فحوصات النظام، وليس توثيقاً مستقلاً للتقييم.</p></section>
 </main>
-<footer>© ZYNMART · حملة المشاركة المجتمعية</footer>
+<footer><span class="footer-brand">ZYNMART</span><p>معاً نبدأ عاماً جديداً بإشارات إيجابية ومجتمع أقوى.</p><small>© 2027 ZYNMART COMMUNITY CAMPAIGN</small></footer>
 <script src="/app.js" defer></script>
 </body></html>
