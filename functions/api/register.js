@@ -7,22 +7,35 @@ function makeParticipationCode() {
  return "ZYN-" + Array.from(bytes, b => b.toString(16).padStart(2,"0")).join("").toUpperCase();
 }
 
+function escapeTelegramHtml(value) {
+ return String(value ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
 async function publishTelegram(env, participant) {
  const token = env.TELEGRAM_BOT_TOKEN;
  const chatId = env.TELEGRAM_CHAT_ID;
  if (!token || !chatId) return "pending";
- const message = `${participant.assigned_to} | مشاركة جديدة
-رقم المشاركة: ${participant.participation_code}
-الاسم: ${participant.name}
-Pi Username: @${participant.pi_username}
-محفظة Pi: ${participant.wallet}
-المكافأة: 0.5 π
-حالة التسجيل: مسجل`;
+ const message = `<b>📩 ZYNMART | مشاركة جديدة</b>
+━━━━━━━━━━━━━━━━━━
+<b>رمز التناوب:</b> <code>${escapeTelegramHtml(participant.assigned_to)}</code>
+
+<b>رقم المشاركة</b>
+<code>${escapeTelegramHtml(participant.participation_code)}</code>
+
+<b>بيانات المشارك</b>
+• الاسم: ${escapeTelegramHtml(participant.name)}
+• Pi Username: <code>@${escapeTelegramHtml(participant.pi_username)}</code>
+
+<b>محفظة Pi</b>
+<code>${escapeTelegramHtml(participant.wallet)}</code>
+
+<b>المكافأة:</b> <b>0.5 π</b>
+<b>حالة التسجيل:</b> <code>مسجل</code>`;
  try {
   const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
    method: "POST",
    headers: {"content-type":"application/json"},
-   body: JSON.stringify({chat_id:chatId,text:message,disable_web_page_preview:true})
+   body: JSON.stringify({chat_id:chatId,text:message,parse_mode:"HTML",disable_web_page_preview:true})
   });
   const result = await response.json();
   if (!response.ok || result?.ok !== true || !result?.result?.message_id) {
