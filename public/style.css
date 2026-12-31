@@ -9,3 +9,10 @@
 @keyframes rb-ring{0%{transform:scale(.92);opacity:.7}100%{transform:scale(1.28);opacity:0}}
 @media(max-width:600px){.hero:before{right:0;top:18%;font-size:29px}.hero:after{left:0;top:52%;font-size:22px}.top:after{display:none}.step-card:hover,.trust-row div:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.hero:before,.hero:after,.coin:after{animation:none}.step-card,.trust-row div,.submit-button:before{transition:none}}
+
+/* RTL/mobile viewport guard: prevent the document opening with a horizontal offset */
+html{width:100%;max-width:100%;overflow-x:clip;}
+body{width:100%;max-width:100%;overflow-x:clip;}
+main,.top,footer{width:min(1000px,calc(100% - 34px));max-width:calc(100% - 34px);min-width:0;margin-inline:auto;}
+.hero,.journey,.panel,.trust-row,.disclaimer{min-width:0;max-width:100%;}
+@supports not (overflow:clip){html,body{overflow-x:hidden;}}
