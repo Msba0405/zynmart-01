@@ -14,6 +14,9 @@ export async function ensureCampaignSchema(db) {
   if (!counterColumns.has("next_assignee")) {
     await db.prepare("ALTER TABLE campaign_counter ADD COLUMN next_assignee TEXT NOT NULL DEFAULT 'A' CHECK (next_assignee IN ('A','F'))").run();
   }
+  if (!counterColumns.has("total_count")) {
+    await db.prepare("ALTER TABLE campaign_counter ADD COLUMN total_count INTEGER NOT NULL DEFAULT 0 CHECK (total_count >= 0)").run();
+  }
   await db.prepare(`
     CREATE TABLE IF NOT EXISTS campaign_participants (
       wallet TEXT PRIMARY KEY,
