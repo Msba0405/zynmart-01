@@ -9,6 +9,11 @@ export async function ensureCampaignSchema(db) {
   await db.prepare(
     "INSERT OR IGNORE INTO campaign_counter (id, remaining, updated_at) VALUES (1, 1000, datetime('now'))"
   ).run();
+  const counterInfo = await db.prepare("PRAGMA table_info(campaign_counter)").all();
+  const counterColumns = new Set((counterInfo.results || []).map(column => column.name));
+  if (!counterColumns.has("next_assignee")) {
+    await db.prepare("ALTER TABLE campaign_counter ADD COLUMN next_assignee TEXT NOT NULL DEFAULT 'A' CHECK (next_assignee IN ('A','F'))").run();
+  }
   await db.prepare(`
     CREATE TABLE IF NOT EXISTS campaign_participants (
       wallet TEXT PRIMARY KEY,
@@ -24,6 +29,9 @@ export async function ensureCampaignSchema(db) {
   }
   if (!columns.has("participation_code")) {
     await db.prepare("ALTER TABLE campaign_participants ADD COLUMN participation_code TEXT").run();
+  }
+  if (!columns.has("assigned_to")) {
+    await db.prepare("ALTER TABLE campaign_participants ADD COLUMN assigned_to TEXT").run();
   }
   await db.prepare("CREATE UNIQUE INDEX IF NOT EXISTS idx_campaign_participants_code ON campaign_participants(participation_code) WHERE participation_code IS NOT NULL").run();
   await db.prepare(`
