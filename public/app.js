@@ -9,12 +9,12 @@ const duplicateState=$('#duplicate-state');
 const submitButton=$('#submit');
 const counterDisplay=$('#remaining-count');
 const updateCounter=async()=>{try{const response=await fetch('/api/counter',{cache:'no-store'});const result=await response.json();if(!response.ok||!Number.isFinite(Number(result.count)))throw new Error('counter unavailable');counterDisplay.textContent=String(result.count).padStart(4,'0');}catch{counterDisplay.textContent='—';}};
-const updateDuplicateState=()=>{const duplicate=isWalletRegistered(walletInput.value);duplicateState.hidden=!duplicate;if(duplicate){duplicateState.textContent='هذه المحفظة سبق أن شاركت من هذا المتصفح.';submitButton.disabled=true;}else{duplicateState.textContent='';submitButton.disabled=false;}return duplicate;};
+const updateDuplicateState=()=>{const duplicate=isWalletRegistered(walletInput.value);duplicateState.hidden=!duplicate;if(duplicate){duplicateState.textContent='هذه المحفظة مسجلة مسبقاً في الحملة، ولا يمكن استخدامها لتسجيل مشاركة أخرى.';submitButton.disabled=true;}else{duplicateState.textContent='';submitButton.disabled=false;}return duplicate;};
 walletInput.addEventListener('input',updateDuplicateState);walletInput.addEventListener('change',updateDuplicateState);
 updateCounter();setInterval(updateCounter,20000);
 $('#registration').addEventListener('submit',async e=>{
  e.preventDefault();const form=e.currentTarget,button=$('#submit'),proof=$('#proof').files[0];
- if(updateDuplicateState()){notice('هذه المحفظة سبق أن شاركت من هذا المتصفح.',true);return;}
+ if(updateDuplicateState()){notice('هذه المحفظة مسجلة مسبقاً في الحملة، ولا يمكن استخدامها لتسجيل مشاركة أخرى.',true);return;}
  if(!proof){notice('أرفق صورة الإثبات أولاً.',true);return;}
  if(!['image/jpeg','image/png','image/webp'].includes(proof.type)||proof.size>5*1024*1024){notice('الصورة يجب أن تكون JPG أو PNG أو WEBP وبحجم لا يتجاوز 5 ميغابايت.',true);return;}
  button.disabled=true;button.querySelector('span').textContent='جارٍ فحص المشاركة…';
