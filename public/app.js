@@ -7,8 +7,8 @@ const isWalletRegistered=value=>!!value&&readRegisteredWallets().includes(normal
 const walletInput=$('#registration [name="wallet"]');
 const duplicateState=$('#duplicate-state');
 const submitButton=$('#submit');
-const remainingCount=$('#remaining-count');
-const updateCounter=async()=>{try{const response=await fetch('/api/counter',{cache:'no-store'});const result=await response.json();if(!response.ok||!Number.isFinite(Number(result.remaining)))throw new Error('counter unavailable');remainingCount.textContent=String(result.remaining);}catch{remainingCount.textContent='—';}};
+const counterDisplay=$('#remaining-count');
+const updateCounter=async()=>{try{const response=await fetch('/api/counter',{cache:'no-store'});const result=await response.json();if(!response.ok||!Number.isFinite(Number(result.count)))throw new Error('counter unavailable');counterDisplay.textContent=String(result.count).padStart(4,'0');}catch{counterDisplay.textContent='—';}};
 const updateDuplicateState=()=>{const duplicate=isWalletRegistered(walletInput.value);duplicateState.hidden=!duplicate;if(duplicate){duplicateState.textContent='هذه المحفظة سبق أن شاركت من هذا المتصفح.';submitButton.disabled=true;}else{duplicateState.textContent='';submitButton.disabled=false;}return duplicate;};
 walletInput.addEventListener('input',updateDuplicateState);walletInput.addEventListener('change',updateDuplicateState);
 updateCounter();setInterval(updateCounter,20000);
