@@ -75,13 +75,13 @@ export async function onRequestPost({request,env}) {
 
   const results=await env.CAMPAIGN_DB.batch([
    env.CAMPAIGN_DB.prepare(
-    "INSERT INTO campaign_participants (wallet,name,pi_username,participation_code,created_at,assigned_to) SELECT ?,?,?,?,?,next_assignee FROM campaign_counter WHERE id=1 AND remaining>0 AND NOT EXISTS (SELECT 1 FROM campaign_evidence WHERE sha256=?) ON CONFLICT(wallet) DO NOTHING"
+    "INSERT INTO campaign_participants (wallet,name,pi_username,participation_code,created_at,assigned_to) SELECT ?,?,?,?,?,next_assignee FROM campaign_counter WHERE id=1 AND NOT EXISTS (SELECT 1 FROM campaign_evidence WHERE sha256=?) ON CONFLICT(wallet) DO NOTHING"
    ).bind(wallet,name,piUsername,participationCode,issuedAt,evidenceHash),
    env.CAMPAIGN_DB.prepare(
     "INSERT INTO campaign_evidence (sha256,wallet,evidence_type,created_at) SELECT ?,?,'store_support',? WHERE changes()>0"
    ).bind(evidenceHash,wallet,issuedAt),
    env.CAMPAIGN_DB.prepare(
-    "UPDATE campaign_counter SET remaining=remaining-1,next_assignee=CASE next_assignee WHEN 'A' THEN 'F' ELSE 'A' END,updated_at=? WHERE id=1 AND remaining>0 AND changes()>0"
+    "UPDATE campaign_counter SET total_count=total_count+1,next_assignee=CASE next_assignee WHEN 'A' THEN 'F' ELSE 'A' END,updated_at=? WHERE id=1 AND changes()>0"
    ).bind(issuedAt),
    env.CAMPAIGN_DB.prepare(
     "INSERT OR IGNORE INTO campaign_telegram_outbox (wallet,participation_code,assigned_to,created_at) SELECT wallet,participation_code,assigned_to,created_at FROM campaign_participants WHERE wallet=? AND participation_code=? AND assigned_to IN ('A','F')"
@@ -93,7 +93,7 @@ export async function onRequestPost({request,env}) {
    if(existing) return fail("هذه المحفظة مسجلة مسبقاً في الحملة.",409);
    const duplicateProof=await env.CAMPAIGN_DB.prepare("SELECT 1 AS found FROM campaign_evidence WHERE sha256=?").bind(evidenceHash).first();
    if(duplicateProof) return fail("تم استخدام صورة الإثبات نفسها في مشاركة سابقة.",409);
-   return fail("اكتمل العدد المستهدف للمشاركين.",409);
+   return fail("تعذر قبول المشاركة. تحقق من البيانات وحاول مجدداً.",409);
   }
   const participant=await env.CAMPAIGN_DB.prepare("SELECT name,pi_username,wallet,participation_code,assigned_to FROM campaign_participants WHERE wallet=? AND participation_code=?").bind(wallet,participationCode).first();
   if(!participant || !["A","F"].includes(participant.assigned_to)) return fail("تم تسجيل الطلب لكن تعذر تجهيز إشعار المجموعة.",503);
