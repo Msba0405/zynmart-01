@@ -26,7 +26,7 @@ $('#registration').addEventListener('submit',async e=>{
   if(!response.ok)throw new Error(result.error||'تعذر إتمام المشاركة. حاول لاحقاً.');
   try{const wallets=readRegisteredWallets(),normalized=normalizedWallet(result.wallet);if(!wallets.includes(normalized)){wallets.push(normalized);localStorage.setItem(REGISTRY_KEY,JSON.stringify(wallets));}}catch{}
   $('#receipt-code').textContent=result.participation_code||'—';
-  $('#receipt-assignee').textContent=result.assigned_to==='A'?'🅰️ جهة المعالجة: A':'🅵 جهة المعالجة: F';
+  $('#receipt-assignee').textContent=result.assigned_to==='A'?'A':'F';
   $('#receipt-name').textContent='الاسم: '+result.name;
   $('#receipt-username').textContent='Pi Username: '+result.pi_username;
   $('#receipt-wallet').textContent='محفظة Pi: '+result.wallet;
