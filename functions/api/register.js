@@ -7,6 +7,43 @@ function makeParticipationCode() {
  return "ZYN-" + Array.from(bytes, b => b.toString(16).padStart(2,"0")).join("").toUpperCase();
 }
 
+async function publishTelegram(env, participant) {
+ const token = env.TELEGRAM_BOT_TOKEN;
+ const chatId = env.TELEGRAM_CHAT_ID;
+ if (!token || !chatId) return "pending";
+ const message = `${participant.assigned_to} | مشاركة جديدة
+رقم المشاركة: ${participant.participation_code}
+الاسم: ${participant.name}
+Pi Username: @${participant.pi_username}
+محفظة Pi: ${participant.wallet}
+المكافأة: 0.5 π
+حالة التسجيل: مسجل`;
+ try {
+  const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+   method: "POST",
+   headers: {"content-type":"application/json"},
+   body: JSON.stringify({chat_id:chatId,text:message,disable_web_page_preview:true})
+  });
+  const result = await response.json();
+  if (!response.ok || result?.ok !== true || !result?.result?.message_id) {
+   const reason = String(result?.description || "Telegram API rejected the message").slice(0,300);
+   await env.CAMPAIGN_DB.prepare(
+    "UPDATE campaign_telegram_outbox SET attempts=attempts+1,last_error=? WHERE participation_code=? AND status='pending'"
+   ).bind(reason,participant.participation_code).run();
+   return "pending";
+  }
+  await env.CAMPAIGN_DB.prepare(
+   "UPDATE campaign_telegram_outbox SET status='sent',attempts=attempts+1,telegram_message_id=?,last_error=NULL,sent_at=? WHERE participation_code=? AND status='pending'"
+  ).bind(Number(result.result.message_id),new Date().toISOString(),participant.participation_code).run();
+  return "sent";
+ } catch {
+  await env.CAMPAIGN_DB.prepare(
+   "UPDATE campaign_telegram_outbox SET attempts=attempts+1,last_error='Telegram request failed' WHERE participation_code=? AND status='pending'"
+  ).bind(participant.participation_code).run();
+  return "pending";
+ }
+}
+
 export async function onRequestPost({request,env}) {
  if(!sameOrigin(request)) return fail("طلب غير صالح.",403);
  if(!env.CAMPAIGN_DB) return fail("قاعدة بيانات الحملة غير مربوطة بعد.",503);
@@ -45,7 +82,10 @@ export async function onRequestPost({request,env}) {
    ).bind(evidenceHash,wallet,issuedAt),
    env.CAMPAIGN_DB.prepare(
     "UPDATE campaign_counter SET remaining=remaining-1,next_assignee=CASE next_assignee WHEN 'A' THEN 'F' ELSE 'A' END,updated_at=? WHERE id=1 AND remaining>0 AND changes()>0"
-   ).bind(issuedAt)
+   ).bind(issuedAt),
+   env.CAMPAIGN_DB.prepare(
+    "INSERT OR IGNORE INTO campaign_telegram_outbox (wallet,participation_code,assigned_to,created_at) SELECT wallet,participation_code,assigned_to,created_at FROM campaign_participants WHERE wallet=? AND participation_code=? AND assigned_to IN ('A','F')"
+   ).bind(wallet,participationCode)
   ]);
   const inserted=Number(results?.[0]?.meta?.changes||0);
   if(inserted<1) {
@@ -55,10 +95,10 @@ export async function onRequestPost({request,env}) {
    if(duplicateProof) return fail("تم استخدام صورة الإثبات نفسها في مشاركة سابقة.",409);
    return fail("اكتمل العدد المستهدف للمشاركين.",409);
   }
-  const participant=await env.CAMPAIGN_DB.prepare("SELECT assigned_to FROM campaign_participants WHERE wallet=?").bind(wallet).first();
-  const assignedTo=participant?.assigned_to;
-  if(!["A","F"].includes(assignedTo)) return fail("تعذر تثبيت جهة معالجة المشاركة. حاول مجدداً.",503);
-  return json({ok:true,registered:true,status:"registered",name,pi_username:piUsername,wallet,participation_code:participationCode,assigned_to:assignedTo,issued_at:issuedAt,reward_pi:0.5,review_required:true},201);
+  const participant=await env.CAMPAIGN_DB.prepare("SELECT name,pi_username,wallet,participation_code,assigned_to FROM campaign_participants WHERE wallet=? AND participation_code=?").bind(wallet,participationCode).first();
+  if(!participant || !["A","F"].includes(participant.assigned_to)) return fail("تم تسجيل الطلب لكن تعذر تجهيز إشعار المجموعة.",503);
+  const telegramStatus=await publishTelegram(env,participant);
+  return json({ok:true,registered:true,status:"registered",name,pi_username:piUsername,wallet,participation_code:participationCode,assigned_to:participant.assigned_to,issued_at:issuedAt,reward_pi:0.5,review_required:true,telegram_status:telegramStatus},201);
  } catch {
   return fail("تعذر تسجيل المشاركة حالياً. تحقق من ربط قاعدة البيانات ثم حاول مجدداً.",503);
  }
